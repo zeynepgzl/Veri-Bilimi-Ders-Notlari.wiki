@@ -17,13 +17,20 @@ Zaman serileri, istatistik ve Veri Bilimi\'ndeki temel sorunlardan bazılarıdı
 **Zaman Serisi Bileşenleri :**
 **- Durağanlık (Stationarity) :** Serinin istatistiksel özelliklerinin zaman içinde değişmemesidir. Yani, serinin ortalaması, varyansı ve kovaryansı zaman boyunca değişmez. Durağan bir zaman serisi, tahmin modellerinin daha doğru ve güvenilir olmasını sağlar.
 
+![image](https://github.com/user-attachments/assets/f9cffaab-192d-4618-a709-70e0bad4a4dd)
+https://miro.medium.com/v2/resize:fit:720/format:webp/1*khZLYQ92kiZIuLkbfJ0hqg.png
 
 
- 
 **- Trend :** Zaman serisindeki yavaş, uzun vadeli değişimleri ifade eder. Bir serinin uzun bir süre boyunca nispeten daha yüksek veya daha düşük değerlere hareketini gösteren verilerdeki bir modeldir. Başka bir deyişle, zaman serisinde artan veya azalan bir eğim olduğunda bir trend gözlenir.
 **Yolcu sayısı zaman serisine baktığımızda yukarı yönlü bir trend olduğunu gözlemlemekteyiz.**
 
+![image](https://github.com/user-attachments/assets/44829130-63b4-4f7c-b931-dfbb4972f94b)
+https://miro.medium.com/v2/resize:fit:720/format:webp/1*73Rwzphe_4TgppzQHvm7_w.png
+
 **- Mevsimsellik (Seasonality) :** Zaman serisinin belirli bir davranışı belirli periyotta tekrar etmesi durumuna denir. Mevsimsellik, trend bileşeninden bağımsızdır ve bazen durağanlık analizinde dikkate alınması gerekebilir. Bayramlarda, yılbaşında ve sevgililer gününde, tüketicilerin satın alma davranışındaki değişikliklerde gözlemlenir.
+
+![image](https://github.com/user-attachments/assets/ef19252a-c06a-4ec3-b01c-527d4d76eaa3)
+https://miro.medium.com/v2/resize:fit:720/format:webp/1*QuZGuHNM0isb9Sk1UyA7dw.png
 
 **- Döngüsellik (Cycle) :** Dış etkilerden kaynaklanan uzun vadeli dalgalanmaları temsil eder. Kısmi mevsimsellik barındırır ancak yapısal nedenlerle konjektürel etkilerle değişir.
 Mevsimsel döngüler bir takvim yılı içinde gözlenirken, düşük işsizlik oranları nedeniyle artan satışlar gibi döngüsel etkiler bir takvim yılından daha uzun zaman dilimlerini kapsayabilir.
@@ -31,22 +38,32 @@ Dalgalanmalar sabit bir frekansta değilse, döngüseldir; sıklık değişmiyor
 **Zaman Serisi Tahmini :** Geçmiş verileri alıp gelecekteki değerleri tahmin etme sürecidir.
 **- ARIMA:** ARIMA modeli, gelecekteki değerleri tahmin etmek için geçmiş değerleri kullanan bir doğrusal model sınıfıdır. ARIMA, Autoregressive Integrated Moving Average (Otoregresif Entegre Hareketli Ortalama) anlamına gelir ve bu tekniklerin her biri nihai tahmine katkıda bulunur.
 **-Otoregresif (AR) :** Bir otoregresyon modelinde, ilgi duyulan değişkeni, o değişkenin geçmiş değerlerinin doğrusal bir kombinasyonunu kullanarak tahmin ederiz. Otoregresyon terimi, değişkenin kendisine karşı bir regresyonu olduğunu belirtir. Yani, hedef değişkenin gecikmeli değerlerini, gelecek için değerleri tahmin etmek üzere girdi değişkenlerimiz olarak kullanırız. p mertebesindeki bir otoregresyon modeli şöyle görünecektir:
-> m ~t~ = ~0~ + ~1~ m ~t-1~ + ~2~ m ~t-2~ + ~3~ m ~t-3~ +...+ ~p~ m ~t-p~
+ m ~t~ = ~0~ + ~1~ m ~t-1~ + ~2~ m ~t-2~ + ~3~ m ~t-3~ +...+ ~p~ m ~t-p~
+
 Yukarıdaki denklemde, m\'nin şu anda gözlenen değeri, geçmiş p değerlerinin doğrusal bir fonksiyonudur. \[ 0, p\], eğitimden sonra belirlenen regresyon katsayılarıdır. p\'nin optimum değerlerini belirlemek için bazı standart yöntemler vardır ; bunlardan biri, Otokorelasyon ve Kısmi Otokorelasyon fonksiyon grafiklerini analiz etmektir. 
 Otokorelasyon fonksiyonu (ACF), aynı değişkenin mevcut ve geçmiş değerleri arasındaki korelasyondur. Ayrıca, değerlerin doğrudan bir etkiden ayrı olarak zamanla taşındığı çeviri etkisini de dikkate alır. Örneğin, 2 gün önceki petrol fiyatları 1 gün önceki ve sonunda bugünkü fiyatları etkileyecektir. Ancak 2 gün önceki petrol fiyatları da ACF\'nin ölçtüğü bugün üzerinde bir etkiye sahip olabilir.
  Öte yandan Kısmi Otokorelasyon (PACF) yalnızca geçmiş değerler ile mevcut değerler arasındaki doğrudan korelasyonu ölçer. Örneğin, PACF yalnızca 2 gün önceki petrol fiyatlarının bugün üzerindeki etkisini ölçer ve hiçbir çeviri etkisi olmaz.
 ACF ve PACF grafikleri, geçmiş değer bağımlılığını belirlememize yardımcı olur ve bu da AR\'de p\'yi çıkarmamıza yardımcı olur.
 **-Entegre (I) :**Entegre, verileri durağan hale getirmek için uygulanması gereken herhangi bir farkı temsil eder. Verilerde durağanlığı kontrol etmek için bir dickey-fuller testi (aşağıdaki kod) çalıştırılabilir ve ardından farklı fark faktörleriyle deneyler yapılabilir. Bir fark faktörü, d=1, iemt-mt-1 gecikmesi anlamına gelir.Orijinal ve fark verilerinin bir grafiğine bakalım.
 
-                                                                     Orijinal veri
+                                                             
+![image](https://github.com/user-attachments/assets/ee2b06d2-34c5-4bfe-8416-8ac24d35e13a)
+https://i0.wp.com/neptune.ai/wp-content/uploads/2022/10/Arima-sarima-catfish-sales-1.png?ssl=1
+                                                           Orijinal veri
  
-                                                             d=1 uygulandıktan sonra
+![image](https://github.com/user-attachments/assets/e553b204-aa6e-4408-9e96-76421da581b8)
+https://i0.wp.com/neptune.ai/wp-content/uploads/2022/10/Arima-sarima-catfish-sales-2.png?ssl=1
+                                                        d=1 uygulandıktan sonra
 Aralarındaki fark açıktır. Fark aldıktan sonra orijinalden önemli ölçüde daha durağan olduğunu ve ortalamanın ve varyansın yıllar boyunca yaklaşık olarak tutarlı olduğunu görebildik.
 
 -   **Hareketli Ortalama (MA) :** Hareketli ortalama modelleri,  gelecekteki değerleri tahmin etmek için regresyon benzeri bir modelde geçmiş değerler yerine geçmiş tahmin hatalarını kullanır.
+
 Hareketli ortalama modeli aşağıdaki denklemle gösterilebilir:
+
   m ~t~ = ~0~ + ~1~ e ~t-1~ + ~2~ e ~t-2~ + ~3~ e ~t-3~ +...+ ~q~ e ~t-q~
+
 Buna MA(q) modeli denir . Yukarıdaki denklemde, e bir hata olarak adlandırılır ve model ile hedef değişken arasındaki rastgele kalıntı sapmalarını temsil eder. e yalnızca modele uydurulduktan sonra belirlenebildiğinden ve aynı zamanda bir parametre olduğundan bu durumda e gözlemlenemeyen bir parametredir . Bu nedenle, MA denklemini çözmek için OLS yerine Maksimum Olasılık Tahmini gibi yinelemeli teknikler kullanılır.
+
 ``` **Python Örneği:**
 # statsmodels.tsa.arima.model adresinden ARIMA'yı içe aktarın
 from statsmodels.tsa.arima.model import ARIMA
@@ -58,13 +75,21 @@ model_fit = model.fit()
 # Önümüzdeki 6 ayı tahmin edin
 tahmin = model_fit.forecast(steps=6)
 print(tahmin) ```
+
  **Avantajları :**
 -   Mevsimsel olmayan verilerle kısa ve orta vadeli tahminler için iyi çalışır.
 -   Sabit veriler için idealdir (gerekirse farkları alınarak).
- **Sınırlamalar :**
+ 
+**Sınırlamalar :**
 -   Mevsimselliği doğrudan ele alamayız.
+
 **-SARIMA :** SARIMA, Mevsimsel-ARIMA anlamına gelir ve tahmine mevsimsellik katkısını içerir. Mevsimselliğin önemi oldukça açıktır ve ARIMA bu bilgiyi örtük olarak kapsamayı başaramaz.
- Modelin Otoregresif (AR), Entegre (I) ve Hareketli Ortalama (MA) kısımları ARIMA\'nınkiyle aynı kalır. Mevsimselliğin eklenmesi SARIMA modeline sağlamlık katar. Şu şekilde temsil edilir: 
+ 
+Modelin Otoregresif (AR), Entegre (I) ve Hareketli Ortalama (MA) kısımları ARIMA\'nınkiyle aynı kalır. Mevsimselliğin eklenmesi SARIMA modeline sağlamlık katar. Şu şekilde temsil edilir: 
+
+![image](https://github.com/user-attachments/assets/45d03dc3-1838-4514-a9fc-5fd6ed1aaa8a)
+https://i0.wp.com/neptune.ai/wp-content/uploads/2022/10/Sarima-seasonality.png?ssl=1
+
 Burada m, yıl başına gözlem sayısıdır. Modelin mevsimsel kısımları için büyük harfli gösterimi, modelin mevsimsel olmayan kısımları için küçük harfli gösterimi kullanırız. 
 ARIMA\'ya benzer şekilde, modelin mevsimsel bölümleri için P,D,Q değerleri verilerin ACF ve PACF grafiklerinden çıkarılabilir.
 
@@ -90,7 +115,7 @@ print(tahmin) ```
 
 \-**SARIMAX :** SARIMAX, dışsal değişkenlere (X) izin vererek SARIMA\'yı geliştirir , yani zaman serisini etkileyebilecek dış faktörleri içerir. Bu, özellikle pazarlama harcamaları, enflasyon oranları veya promosyonlar gibi faktörlerin hedef değişkeni etkilemesi durumunda faydalıdır.
 
-``` **Python Örneği:**\
+``` **Python Örneği:**
 # numpy'ı np olarak
 import numpy as np
 # statsmodels.tsa.statespace.sarimax'tan SARIMAX'ı içe aktarın
@@ -106,9 +131,11 @@ future_ad_spend = np.array([82, 85, 88, 90, 92, 95, 98, 100, 102, 105])
 tahmin = model_fit.forecast(steps=10, exog=future_ad_spend)
 print(tahmin) ```
 
+
   **Avantajları :**
 -   Zaman serisini etkileyen dış faktörleri hesaba katar.
 -   Ek değişkenlerin (hava durumu veya pazarlama kampanyaları gibi) hedef değişkeni etkilediği durumlarda tahmin yapmak için idealdir.
+
  **Sınırlamalar :**
 -   Detaylı bilgi ve dış değişkenlerin mevcudiyetini gerektirir.
 -   ARIMA veya SARIMA\'ya kıyasla akordu daha karmaşıktır.
@@ -132,51 +159,24 @@ future = model.make_future_dataframe(periods=90)
 prediction = model.predict(future)
 print(forecast[['ds', 'yhat']].tail(90))
  ```
+
  **Avantajları** :
 -   Mevsimsellik, trendler ve tatillerin otomatik olarak yönetilmesi.
 -   **Kullanımı kolay :** Prophet, birçok adımı otomatikleştirerek tahminlemeyi basitleştirir.
 -   Eksik verileri ve aykırı değerleri iyi idare eder.
+
  **Sınırlamalar** :
 -   Kısa vadeli tahminlerde ARIMA veya SARIMAX kadar doğru olmayabilir.
 -   Dışsal değişkenler içeren karmaşık ilişkileri ele alma konusunda sınırlıdır.
 
 
 
-
-
-Model
-Seasonality
-Exogenous Variables
-Ease of Use
-Best Use Case
-Example Use Case
-ARIMA
-No
-No
-Moderate
-Non-seasonal, stationary data
-Predicting monthly sales without seasonality
-SARIMA
-Yes (handles seasonality)
-No
-Complex
-Seasonal data, long-term forecasting
-Forecasting airline passenger numbers with seasonal peaks
-SARIMAX
-Yes (handles seasonality)
-Yes
-Complex
-Seasonal data with external factors
-Weekly sales with advertising spend as an external variable
-Prophet
-Yes (multiple seasonalities)
-Limited
-Easy
-Data with irregular trends, holidays
-Daily website traffic, including holidays like Black Friday
-
-
-
+| Model | Seasonality | Exogenous Variables | Ease of Use | Best Use Case | Example Use Case |
+|-------|-------------|---------------------|-------------|---------------|------------------|
+| ARIMA | No | No | Moderate | Non-seasonal, stationary data | Predicting monthly sales without seasonality |
+| SARIMA | Yes (handles seasonality) | No | Complex | Seasonal data, long-term forecasting | Forecasting airline passenger numbers with seasonal peaks |
+| SARIMAX | Yes (handles seasonality) | Yes | Complex | Seasonal data with external factors | Weekly sales with advertising spend as an external variable |
+| Prophet | Yes (multiple seasonalities) | Limited | Easy | Data with irregular trends, holidays | Daily website traffic, including holidays like Black Friday |
 
 
 
